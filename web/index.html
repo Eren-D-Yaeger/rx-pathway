@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RxPathway — Explainable CYP450 Drug-Interaction Graph Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="rx-shell">
+    <div class="safety-ribbon">
+      RESEARCH &amp; EDUCATIONAL PHARMACOLOGY GRAPH ONLY · NOT CLINICAL DIAGNOSTIC OR PRESCRIBING ADVICE · ZERO REAL PHI
+    </div>
+
+    <header class="rx-header">
+      <div class="rx-brand">
+        <div class="rx-symbol">℞</div>
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-teal">C++17 CYP450 GRAPH</span>
+            <span class="tag tag-navy">100% OFFLINE · ZERO PHI</span>
+            <span class="tag">CODETHECURE</span>
+          </div>
+          <h1>RxPathway</h1>
+          <p class="lead">
+            Explainable drug-enzyme-target conflict tracer that exposes exact CYP450 inhibition, prodrug activation blocks, and additive QT chains—with zero hallucinated interactions.
+          </p>
+        </div>
+      </div>
+      <div class="slide-kpis">
+        <div class="skpi">
+          <span class="sk-lbl">Major Chains</span>
+          <strong class="sk-val danger" id="k-major">—</strong>
+        </div>
+        <div class="skpi">
+          <span class="sk-lbl">Moderate</span>
+          <strong class="sk-val warn" id="k-mod">—</strong>
+        </div>
+        <div class="skpi">
+          <span class="sk-lbl">Verdict</span>
+          <strong class="sk-val" id="k-status">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="rx-pad-controls" id="regimen-panel">
+      <div class="ctrl-top">
+        <h2>Synthetic Regimen Selector (Toggle Medications)</h2>
+        <div class="preset-btns">
+          <button class="pbtn active" id="preset-highrisk">High-Risk Polypharmacy (4 Drugs)</button>
+          <button class="pbtn" id="preset-prodrug">Prodrug Block (Clopidogrel + Omeprazole)</button>
+          <button class="pbtn" id="preset-safe">Safe Pair (Metformin + Acetaminophen)</button>
+        </div>
+      </div>
+      <div class="drug-chips" id="drug-chips"></div>
+    </section>
+
+    <main class="rx-grid">
+      <section class="rx-sheet" id="graph-panel">
+        <div class="sheet-head">
+          <div>
+            <h2>Mechanistic CYP450 &amp; hERG Pathway Graph</h2>
+            <p class="hint">Red edges = MAJOR inhibition/prodrug block · Amber edges = MODERATE additive QT risk</p>
+          </div>
+          <span class="slide-label" id="slide-tag">SLIDE · ACTIVE</span>
+        </div>
+        <div class="graph-frame">
+          <svg id="rx-svg" viewBox="0 0 650 320" role="img" aria-label="Drug enzyme interaction graph"></svg>
+        </div>
+      </section>
+
+      <section class="rx-sheet" id="chains-panel">
+        <div class="sheet-head">
+          <div>
+            <h2>Traceable Evidence Chains</h2>
+            <p class="hint">Every alert links directly to an enzyme mechanism and FDA/CPIC/CredibleMeds reference.</p>
+          </div>
+        </div>
+        <div id="chain-list" class="chain-list"></div>
+      </section>
+    </main>
+
+    <footer class="rx-footer">
+      <span>Engine: C++17 Drug-Target Graph + Python FastAPI + SQLite WAL + TypeScript</span>
+      <span>Formulary Boundary: Out-of-formulary compounds are explicitly flagged as unverified rather than guessed.</span>
+    </footer>
+  </div>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
